@@ -20,13 +20,18 @@ CACHE_MAX_AGE_DAYS = 7
 # Используются ТОЛЬКО если /models недоступен на всех роутерах.
 KNOWN_FREE_MODELS: dict[str, list[str]] = {
     "openrouter": [
-        "deepseek/deepseek-chat:free",
-        "qwen/qwen-2.5-72b-instruct:free",
-        "meta-llama/llama-3.3-70b-instruct:free",
+        "nvidia/nemotron-3-ultra-550b-a55b:free",
+        "nvidia/nemotron-3.5-super-vl:free",
+        "google/gemma-4-31b-it:free",
+        "recursive/flint-v1.1:free",
+        "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
     ],
     "orcarouter": [
-        "orcarouter/deepseek-v3-free",
-        "orcarouter/qwen-2.5-72b-free",
+        "deepseek/deepseek-v4-flash-free",
+        "deepseek/deepseek-v4.1-flash-free",
+        "z-ai/glm-5.3-flash-free",
+        "tencent/hy4-preview-free",
+        "tencent/hy3-free",
     ],
 }
 
