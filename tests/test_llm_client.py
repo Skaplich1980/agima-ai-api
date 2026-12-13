@@ -19,8 +19,8 @@ def queue():
     return [
         {"router": "openrouter", "model_id": "qwen/qwen-3-32b:free",
          "base_url": "https://openrouter.ai/api/v1", "api_key": "k1", "priority_rank": 0},
-        {"router": "orcarouter", "model_id": "orcarouter/deepseek-v3-free",
-         "base_url": "https://api.orcarouter.ai/v1", "api_key": "k2", "priority_rank": 1},
+        {"router": "openrouter", "model_id": "google/gemma-4-31b-it:free",
+         "base_url": "https://openrouter.ai/api/v1", "api_key": "k2", "priority_rank": 1},
     ]
 
 
@@ -94,7 +94,7 @@ class TestFallback:
             with _patch_openai(create):
                 result = await client.chat("sys", "user", json_kind="object")
         assert result.success is True
-        assert result.router == "orcarouter"
+        assert result.router == "openrouter"
         assert create.await_count == 2
 
     async def test_timeout_fallback(self, client, queue):
@@ -103,7 +103,7 @@ class TestFallback:
             with _patch_openai(create):
                 result = await client.chat("sys", "user", json_kind="object")
         assert result.success is True
-        assert result.router == "orcarouter"
+        assert result.router == "openrouter"
 
     async def test_404_fallback(self, client, queue):
         create = AsyncMock(side_effect=[

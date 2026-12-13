@@ -1,7 +1,7 @@
 # agima-ai-api
 
 Каркас AI-сервиса: FastAPI + универсальный LLM-клиент с fallback по бесплатным
-моделям OpenRouter / OrcaRouter.
+моделям OpenRouter.
 
 ## Стек
 Python 3.12+, FastAPI, Pydantic v2, openai (AsyncOpenAI), httpx, pytest.
@@ -30,9 +30,9 @@ pytest -m llm   # smoke: реальный запрос (нужен ключ в .
 
 ## Почему OpenRouter и бесплатные модели
 - Доступно из Беларуси без иностранных карт: free-модели, оплата не требуется.
-- Два роутера: OpenRouter основной, OrcaRouter fallback. Плоская очередь:
+- Один роутер: OpenRouter. Плоская очередь:
   при RateLimit / Timeout / 404 / невалидном JSON — мгновенное переключение
-  модели/роутера, без ожидания и retry-пауз (учёт rate-лимитов).
+  модели, без ожидания и retry-пауз (учёт rate-лимитов).
 - Автоподбор актуальных free-моделей через `/models` (суффиксы `:free`/`-free`
   или pricing=0), кэш на 7 дней, приоритет по ключевым словам.
 - Сверка fallback-списка моделей: `python -m scripts.check_models`.

@@ -14,14 +14,10 @@ class Settings(BaseSettings):
         case_sensitive=False,
     )
 
-    # --- Роутеры: OpenRouter основной (0), OrcaRouter fallback (1) ---
+    # --- Роутеры: OpenRouter ---
     openrouter_api_key: str = Field(default="", alias="OPENROUTER_API_KEY")
     openrouter_base_url: str = Field(
         default="https://openrouter.ai/api/v1", alias="OPENROUTER_BASE_URL"
-    )
-    orcarouter_api_key: str = Field(default="", alias="ORCAROUTER_API_KEY")
-    orcarouter_base_url: str = Field(
-        default="https://api.orcarouter.ai/v1", alias="ORCAROUTER_BASE_URL"
     )
 
     # --- LLM ---
@@ -41,7 +37,7 @@ class Settings(BaseSettings):
 
     log_level: str = Field(default="INFO", alias="LOG_LEVEL")
 
-    @field_validator("openrouter_api_key", "orcarouter_api_key", "agnes_api_key")
+    @field_validator("openrouter_api_key", "agnes_api_key")
     @classmethod
     def _clean_key(cls, v: str) -> str:
         v = v.strip()
@@ -73,13 +69,6 @@ class Settings(BaseSettings):
                 "base_url": self.openrouter_base_url,
                 "api_key": self.openrouter_api_key,
                 "priority": 0,
-            })
-        if self.orcarouter_api_key:
-            routers.append({
-                "name": "orcarouter",
-                "base_url": self.orcarouter_base_url,
-                "api_key": self.orcarouter_api_key,
-                "priority": 1,
             })
         return routers
 

@@ -66,7 +66,7 @@ class TestCache:
 
 class TestMatching:
     async def test_keyword_normalization(self, resolver):
-        fake = {"openrouter": ["qwen/qwen-3-32b:free"], "orcarouter": []}
+        fake = {"openrouter": ["qwen/qwen-3-32b:free"]}
         with patch.object(resolver, "_fetch_models_from_router", side_effect=_fake_fetch(fake)):
             queue = await resolver._build_queue()
         assert queue[0]["model_id"] == "qwen/qwen-3-32b:free"
@@ -74,13 +74,12 @@ class TestMatching:
 
     async def test_router_priority_same_rank(self, resolver):
         fake = {
-            "openrouter": ["qwen/qwen-3-32b:free"],
-            "orcarouter": ["orcarouter/qwen3-free"],
+            "openrouter": ["qwen/qwen-3-32b:free", "orcarouter/qwen3-free"],
         }
         with patch.object(resolver, "_fetch_models_from_router", side_effect=_fake_fetch(fake)):
             queue = await resolver._build_queue()
         assert queue[0]["router"] == "openrouter"
-        assert queue[1]["router"] == "orcarouter"
+        assert queue[1]["router"] == "openrouter"
 
     async def test_rank_order(self, resolver):
         fake = {"openrouter": ["deepseek/deepseek-v3:free", "qwen/qwen-3-32b:free"]}
@@ -98,7 +97,7 @@ class TestMatching:
     async def test_fallback_to_known(self, resolver, monkeypatch):
         monkeypatch.setattr(
             "core.model_resolver.KNOWN_FREE_MODELS",
-            {"openrouter": ["test/model:free"], "orcarouter": []},
+            {"openrouter": ["test/model:free"]},
         )
         with patch.object(resolver, "_fetch_models_from_router", side_effect=_fake_fetch({})):
             queue = await resolver._build_queue()

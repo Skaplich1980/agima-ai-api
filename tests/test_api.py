@@ -9,7 +9,6 @@ from core.llm_client import LLMResult
 
 def _client(tmp_path, monkeypatch) -> TestClient:
     monkeypatch.delenv("OPENROUTER_API_KEY", raising=False)
-    monkeypatch.delenv("ORCAROUTER_API_KEY", raising=False)
     settings = Settings(_env_file=None)
     return TestClient(create_app(settings=settings, log_dir=tmp_path / "logs"))
 

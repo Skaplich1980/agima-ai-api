@@ -26,13 +26,6 @@ KNOWN_FREE_MODELS: dict[str, list[str]] = {
         "recursive/flint-v1.1:free",
         "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
     ],
-    "orcarouter": [
-        "deepseek/deepseek-v4-flash-free",
-        "deepseek/deepseek-v4.1-flash-free",
-        "z-ai/glm-5.3-flash-free",
-        "tencent/hy4-preview-free",
-        "tencent/hy3-free",
-    ],
 }
 
 
