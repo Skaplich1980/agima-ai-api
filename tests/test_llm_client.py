@@ -17,7 +17,7 @@ def client(settings):
 @pytest.fixture
 def queue():
     return [
-        {"router": "openrouter", "model_id": "qwen/qwen-3-32b:free",
+        {"router": "openrouter", "model_id": "nvidia/nemotron-3-ultra-550b-a55b:free",
          "base_url": "https://openrouter.ai/api/v1", "api_key": "k1", "priority_rank": 0},
         {"router": "openrouter", "model_id": "google/gemma-4-31b-it:free",
          "base_url": "https://openrouter.ai/api/v1", "api_key": "k2", "priority_rank": 1},
@@ -75,7 +75,7 @@ class TestFallback:
                 result = await client.chat("sys", "user", json_kind="object")
         assert result.success is True
         assert result.data == {"ok": True}
-        assert result.model == "qwen/qwen-3-32b:free"
+        assert result.model == "nvidia/nemotron-3-ultra-550b-a55b:free"
         assert create.await_count == 1
 
     async def test_openrouter_headers_sent(self, client, queue):

@@ -31,7 +31,7 @@ def _fake_fetch(models_by_router: dict[str, list[str]]):
 
 class TestCache:
     async def test_fresh_cache_used(self, resolver, env_vars):
-        expected = [{"router": "openrouter", "model_id": "qwen/qwen-3-32b:free"}]
+        expected = [{"router": "openrouter", "model_id": "nvidia/nemotron-3-ultra-550b-a55b:free"}]
         _write_cache(Path(env_vars["MODELS_CACHE_PATH"]), expected, age_days=3)
         with patch.object(resolver, "_build_queue", new=AsyncMock()) as mock_build:
             assert await resolver.get_execution_queue() == expected
@@ -66,15 +66,15 @@ class TestCache:
 
 class TestMatching:
     async def test_keyword_normalization(self, resolver):
-        fake = {"openrouter": ["qwen/qwen-3-32b:free"]}
+        fake = {"openrouter": ["nvidia/nemotron-3-ultra-550b-a55b:free"]}
         with patch.object(resolver, "_fetch_models_from_router", side_effect=_fake_fetch(fake)):
             queue = await resolver._build_queue()
-        assert queue[0]["model_id"] == "qwen/qwen-3-32b:free"
+        assert queue[0]["model_id"] == "nvidia/nemotron-3-ultra-550b-a55b:free"
         assert queue[0]["priority_rank"] == 0
 
     async def test_router_priority_same_rank(self, resolver):
         fake = {
-            "openrouter": ["qwen/qwen-3-32b:free", "google/gemma-4-31b-it:free", "deepseek/deepseek-v3:free"],
+            "openrouter": ["nvidia/nemotron-3-ultra-550b-a55b:free", "google/gemma-4-31b-it:free"],
         }
         with patch.object(resolver, "_fetch_models_from_router", side_effect=_fake_fetch(fake)):
             queue = await resolver._build_queue()
@@ -82,14 +82,14 @@ class TestMatching:
         assert queue[1]["router"] == "openrouter"
 
     async def test_rank_order(self, resolver):
-        fake = {"openrouter": ["deepseek/deepseek-v3:free", "qwen/qwen-3-32b:free"]}
+        fake = {"openrouter": ["nvidia/nemotron-3-ultra-550b-a55b:free", "google/gemma-4-31b-it:free"]}
         with patch.object(resolver, "_fetch_models_from_router", side_effect=_fake_fetch(fake)):
             queue = await resolver._build_queue()
-        assert queue[0]["priority_rank"] == 0  # qwen3
-        assert queue[1]["priority_rank"] == 1  # deepseek-v3
+        assert queue[0]["priority_rank"] == 0  # nemotron
+        assert queue[1]["priority_rank"] == 1  # gemma
 
     async def test_dedup(self, resolver):
-        fake = {"openrouter": ["qwen/qwen-3-32b:free", "qwen/qwen-3-32b:free"]}
+        fake = {"openrouter": ["nvidia/nemotron-3-ultra-550b-a55b:free", "nvidia/nemotron-3-ultra-550b-a55b:free"]}
         with patch.object(resolver, "_fetch_models_from_router", side_effect=_fake_fetch(fake)):
             queue = await resolver._build_queue()
         assert len(queue) == 1

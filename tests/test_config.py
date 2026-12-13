@@ -21,4 +21,4 @@ def test_router_order_openrouter_only(settings):
 
 
 def test_priority_keywords_parsing(settings):
-    assert settings.priority_keywords == ["qwen3", "deepseek-v3", "qwen-2.5-72b"]
+    assert settings.priority_keywords == ["nemotron", "gemma"]
