@@ -12,6 +12,8 @@ logger = logging.getLogger(__name__)
 BLACKLIST_KEYWORDS: list[str] = [
     "thinkingmachines", "lyria",
     "image", "video", "audio", "music", "tts", "whisper", "embedding", "moderation",
+    "toolcall",    # specialty tool-calling, требует tools-массив (проверено live)
+    "muse-ember",  # не возвращает валидный JSON (проверено live)
 ]
 
 
