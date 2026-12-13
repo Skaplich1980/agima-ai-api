@@ -74,7 +74,7 @@ class TestMatching:
 
     async def test_router_priority_same_rank(self, resolver):
         fake = {
-            "openrouter": ["qwen/qwen-3-32b:free", "orcarouter/qwen3-free"],
+            "openrouter": ["qwen/qwen-3-32b:free", "google/gemma-4-31b-it:free", "deepseek/deepseek-v3:free"],
         }
         with patch.object(resolver, "_fetch_models_from_router", side_effect=_fake_fetch(fake)):
             queue = await resolver._build_queue()

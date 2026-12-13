@@ -95,6 +95,7 @@ class TestFallback:
                 result = await client.chat("sys", "user", json_kind="object")
         assert result.success is True
         assert result.router == "openrouter"
+        assert result.model == "google/gemma-4-31b-it:free"
         assert create.await_count == 2
 
     async def test_timeout_fallback(self, client, queue):
@@ -104,6 +105,7 @@ class TestFallback:
                 result = await client.chat("sys", "user", json_kind="object")
         assert result.success is True
         assert result.router == "openrouter"
+        assert result.model == "google/gemma-4-31b-it:free"
 
     async def test_404_fallback(self, client, queue):
         create = AsyncMock(side_effect=[
@@ -114,6 +116,7 @@ class TestFallback:
             with _patch_openai(create):
                 result = await client.chat("sys", "user", json_kind="object")
         assert result.success is True
+        assert result.model == "google/gemma-4-31b-it:free"
 
     async def test_invalid_json_fallback(self, client, queue):
         create = AsyncMock(side_effect=[_mock_response("not json"), _mock_response()])
@@ -121,6 +124,7 @@ class TestFallback:
             with _patch_openai(create):
                 result = await client.chat("sys", "user", json_kind="object")
         assert result.success is True
+        assert result.model == "google/gemma-4-31b-it:free"
         assert create.await_count == 2
 
     async def test_all_fail(self, client, queue):
